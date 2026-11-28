@@ -5,6 +5,19 @@ import {
   createInvitation, drawOrder, openInvitation, openOrganizerSession,
   organizerFragment, prepareRound, restoreSession
 } from "../dist/invitations.js";
+import { fingerprint, inviteToken, makeToken } from "../dist/tracking-api.js";
+
+test("linki uczestników są osobne i pozostają takie same po ponownym otwarciu panelu", async () => {
+  const organizer = makeToken();
+  const first = await inviteToken(organizer, 1);
+  const second = await inviteToken(organizer, 2);
+  assert.match(first, /^[a-f0-9]{64}$/);
+  assert.notEqual(first, organizer);
+  assert.notEqual(first, second);
+  assert.notEqual(first, await inviteToken(makeToken(), 1));
+  assert.equal(first, await inviteToken(organizer, 1));
+  assert.notEqual(first, await fingerprint(first));
+});
 
 test("sesja organizatora otwiera tylko zaproszenia dla pozostałych osób", async () => {
   const link = await createInvitation("Ewa", "Karol");

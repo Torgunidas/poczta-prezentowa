@@ -82,8 +82,11 @@
           <ul id="names" class="names" aria-label="Dodane imiona" hidden></ul>
         </section>
         <div class="setup-bottom">
-          <p class="privacy"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>Imiona i wyniki nie są zapisywane na serwerze.</p>
-          <button id="start-round" class="btn primary" type="button" disabled><svg class="icon" aria-hidden="true"><use href="#i-gift"/></svg><span id="start-label">Rozpocznij losowanie</span></button>
+          <p class="privacy"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>Losowanie na telefonie działa w przeglądarce.</p>
+          <div class="setup-actions">
+            <a class="text-button" id="open-tracking" href="./tracking.html">Losowanie ze śledzeniem</a>
+            <button id="start-round" class="btn primary" type="button" disabled><svg class="icon" aria-hidden="true"><use href="#i-gift"/></svg><span id="start-label">Rozpocznij losowanie</span></button>
+          </div>
         </div>
         <p id="setup-error" class="error round-error" role="alert" hidden></p>
       </div>
@@ -98,6 +101,8 @@
         </div>
         <ul id="invitation-list" class="invitation-list" aria-label="Linki uczestników"></ul>
         <p id="completed-givers" class="turn-hint" hidden></p>
+        <button id="track-legacy" class="btn secondary legacy-tracking" type="button" hidden>Otwórz podgląd udziału</button>
+        <p id="track-legacy-error" class="error" role="alert" hidden></p>
         <button id="links-continue" class="btn primary" type="button">Gotowe</button>
       </div>
 

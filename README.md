@@ -8,6 +8,16 @@ Obecni przekazują telefon osobie wskazanej na ekranie. Trafienie na siebie pozw
 
 Przebieg rundy jest zapisywany w sesji przeglądarki organizatora. Link zawiera zaszyfrowany wynik jednej osoby w części adresu po znaku `#`. Każdy, kto otrzyma link, może otworzyć przypisaną do niego kopertę. Po rozpoczęciu nowej rundy poprzednie linki nadal prowadzą do poprzednich wyników. Generowanie linków wymaga HTTPS lub lokalnego adresu `localhost`.
 
+## Śledzenie udziału
+
+Wybierz **Losowanie ze śledzeniem**, utwórz sesję i wyślij każdemu uczestnikowi jego zaproszenie. Zachowaj adres panelu organizatora. Panel pokazuje, kto czeka na przyjęcie, kto przyjął zaproszenie i kto odsłonił kopertę.
+
+Pierwsza osoba, która przyjmie zaproszenie, otrzymuje prywatny link do koperty. Odbiorca prezentu pojawia się po kliknięciu **Odsłoń wynik**. Przydziały w tej wersji są wykonywane w Supabase. Panel organizatora otrzymuje wyłącznie imiona i statusy.
+
+W starszej sesji organizatora użyj przycisku **Otwórz podgląd udziału**. Wcześniej zapisane wyniki liczą się od razu, a otwarcia z istniejących linków są rejestrowane od momentu włączenia śledzenia.
+
+Zaplecze sesji korzysta z migracji w katalogu `supabase/migrations` i funkcji `poczta-tracking`. Konfiguracja przeglądarki w `dist/tracking-config.js` zawiera adres funkcji i klucz publishable. Klucz używany do dostępu do bazy pozostaje w środowisku funkcji.
+
 ## Uruchomienie lokalne
 
 W katalogu projektu wykonaj `python -m http.server 8000 --directory dist` i otwórz [lokalną stronę](http://localhost:8000/).

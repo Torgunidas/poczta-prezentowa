@@ -1,0 +1,4 @@
+project_id = "poczta-prezentowa"
+
+[functions.poczta-tracking]
+verify_jwt = false

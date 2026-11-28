@@ -3,6 +3,7 @@ import {
   drawOrder, invitationPrefix, openInvitation, openOrganizerSession,
   organizerPrefix, prepareRound, restoreSession
 } from "./invitations.js";
+import { recordLegacyOpen, startLegacyTracking, trackingDraftKey } from "./tracking-api.js";
 
 const byId = id => document.getElementById(id);
 const input = byId("person-name");
@@ -324,6 +325,9 @@ document.addEventListener("visibilitychange", () => { if (document.hidden) cover
 window.addEventListener("pagehide", coverResult);
 
 byId("again").addEventListener("click", backToList);
+byId("open-tracking").addEventListener("click", () => {
+  try { sessionStorage.setItem(trackingDraftKey, JSON.stringify(game.names)); } catch { /* Optional draft. */ }
+});
 byId("help-open").addEventListener("click", () => byId("help-dialog").showModal());
 byId("restart-open").addEventListener("click", () => {
   byId("restart-hint").textContent = game.invitations.length
@@ -380,6 +384,7 @@ async function showInvitation() {
     if (event.detail > 1) return;
     showing = !showing;
     renderGuest();
+    if (showing) recordLegacyOpen(fragment).catch(() => {});
     title.focus();
   });
   document.addEventListener("visibilitychange", () => { if (document.hidden) coverGuest(); });
@@ -406,6 +411,21 @@ async function showOrganizerSession() {
     const completed = byId("completed-givers");
     completed.textContent = "Wyniki zapisane wcześniej: " + session.completed.join(", ") + ".";
     completed.hidden = session.completed.length === 0;
+    const tracking = byId("track-legacy");
+    const error = byId("track-legacy-error");
+    tracking.hidden = false;
+    tracking.addEventListener("click", async () => {
+      tracking.disabled = true;
+      error.hidden = true;
+      try {
+        window.location.assign(await startLegacyTracking(fragment, session));
+      } catch (failure) {
+        error.textContent = failure.message;
+        error.hidden = false;
+      } finally {
+        tracking.disabled = false;
+      }
+    });
   }
   title.focus();
 }

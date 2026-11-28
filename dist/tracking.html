@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#234539">
+  <meta name="referrer" content="no-referrer">
+  <title>Poczta Prezentowa – sesja losowania</title>
+  <link rel="icon" href="./assets/znaczek.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./assets/fonts/fonts.css">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./tracking.js"></script>
+</head>
+<body>
+  <div class="airmail" aria-hidden="true"></div>
+  <header class="masthead wrap">
+    <a class="brand tracking-brand" href="./">
+      <span class="brand-mark" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3.5 6.5 7.2 5.8a2 2 0 0 0 2.6 0l7.2-5.8"/></svg></span>
+      <span>Poczta Prezentowa</span>
+    </a>
+  </header>
+  <main class="wrap">
+    <section class="sheet tracking-sheet" aria-labelledby="tracking-title">
+      <div class="links-panel">
+        <h1 id="tracking-title" tabindex="-1">Wczytujemy sesję…</h1>
+        <p class="intro" id="tracking-intro" hidden></p>
+        <p class="error" id="tracking-error" role="alert" hidden></p>
+        <button class="btn secondary tracking-retry" id="tracking-retry" type="button" hidden>Spróbuj ponownie</button>
+
+        <form class="tracking-form" id="tracking-form" hidden>
+          <label for="tracking-names">Uczestnicy, po jednej osobie w wierszu</label>
+          <textarea id="tracking-names" rows="6" spellcheck="false" maxlength="5000" placeholder="np. Kasia&#10;Piotr" required></textarea>
+          <button class="btn primary" id="create-tracking" type="submit">Utwórz sesję</button>
+        </form>
+
+        <section class="tracking-board" id="tracking-board" aria-label="Postęp losowania" hidden>
+          <div class="tracking-summary">
+            <p id="tracking-count" role="status"></p>
+            <button class="text-button" id="tracking-refresh" type="button">Odśwież</button>
+          </div>
+          <progress id="tracking-progress" max="1" value="0" aria-label="Liczba odsłoniętych kopert"></progress>
+          <ul class="tracking-list" id="tracking-list" aria-label="Uczestnicy i statusy"></ul>
+          <div class="tracking-share" id="board-link"></div>
+        </section>
+
+        <div class="slip tracking-envelope" id="tracking-envelope" hidden>
+          <p class="turn-label" id="envelope-label">Koperta dla</p>
+          <h2 id="envelope-result" tabindex="-1"></h2>
+          <button class="btn primary" id="envelope-button" type="button"></button>
+        </div>
+      </div>
+    </section>
+    <noscript><p class="no-script">Włącz JavaScript, aby otworzyć sesję lub kopertę.</p></noscript>
+  </main>
+  <div class="sr-only" id="tracking-announcement" role="status"></div>
+</body>
+</html>
